@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://princediop.com/sitemap.xml
