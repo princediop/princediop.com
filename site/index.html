@@ -128,7 +128,7 @@ h1 em::after{content:".";color:var(--acc);font-style:normal}
 .preview .cap{display:flex;justify-content:space-between;padding:8px 10px;border-top:1px solid var(--ink)}
 
 /* writing */
-.whead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.whead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
 .whead .links{margin-top:0}
 .pill.solid{background:var(--ink);color:var(--bg)}
 .pill.solid:hover{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -205,7 +205,7 @@ footer{border-top:1px solid var(--line)}
  .dout{position:static}
  .globe-wrap{grid-template-columns:minmax(0,1fr)}.slot+.slot{padding-left:0;border-left:0;border-top:1px solid var(--line)}.slot{min-height:0}
 }
-@media(max-width:600px){.foot{grid-template-columns:minmax(0,1fr)}.foot>span{text-align:center}.foot>span:empty{display:none}.figs,.facts,.kit{grid-template-columns:minmax(0,1fr)}.figs div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:16px}.clock{display:none}.coord{text-align:left}}
+@media(max-width:600px){.whead{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr)}.foot>span{text-align:center}.foot>span:empty{display:none}.figs,.facts,.kit{grid-template-columns:minmax(0,1fr)}.figs div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:16px}.clock{display:none}.coord{text-align:left}}
 @media(hover:none){.ring,.preview{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.js hr:not(.in){transform:none}}
 </style>
@@ -389,6 +389,7 @@ const scramble = el => {
  if (still || el.dataset.busy) return;
  const nodes = [], walk = n => n.nodeType === 3 ? nodes.push([n, n.textContent]) : n.childNodes.forEach(walk);
  walk(el); el.dataset.busy = 1;
+ const box = el.getBoundingClientRect(); el.style.height = box.height + 'px'; el.style.maxWidth = box.width + 'px';
  const t0 = performance.now(), dur = 700;
  const step = now => {
   const k = Math.min(1, (now - t0) / dur);
@@ -396,7 +397,7 @@ const scramble = el => {
    const lock = Math.floor(s.length * k);
    n.textContent = s.slice(0, lock) + [...s.slice(lock)].map(c => c === ' ' ? ' ' : glyphs[Math.random() * glyphs.length | 0]).join('');
   });
-  if (k < 1) requestAnimationFrame(step); else { nodes.forEach(([n, s]) => n.textContent = s); delete el.dataset.busy; }
+  if (k < 1) requestAnimationFrame(step); else { nodes.forEach(([n, s]) => n.textContent = s); el.style.height = el.style.maxWidth = ''; delete el.dataset.busy; }
  };
  requestAnimationFrame(step);
 };
