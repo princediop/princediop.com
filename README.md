@@ -25,6 +25,10 @@ Where the content lives inside `site/index.html`:
 | Domains and their explanations | `const domains = [...]` |
 | Writing posts | The JSON block `<script type="application/json" id="post-data">`. Updated weekly from Substack; add `"tags"` to a post by hand and they are kept. |
 
+## Brand assets
+
+LinkedIn banners in the site's style live in [`assets/linkedin-banners/`](assets/linkedin-banners/), with download links. They are not part of the website.
+
 ## Good to know
 
 - **Accounts:** this repo belongs to a personal GitHub account. On a machine that is also signed in to a work account, switch first with `gh auth switch`, and switch back after.
