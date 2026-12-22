@@ -14,6 +14,7 @@
 <meta property="og:description" content="Product manager building the infrastructure behind tokenized assets and the future of capital markets.">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Prince Diop","jobTitle":"Technical Product Manager","worksFor":{"@type":"Organization","name":"Kaiko"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"ESSEC Business School"},{"@type":"CollegeOrUniversity","name":"London School of Economics"}],"knowsAbout":["Tokenization","Capital markets","Crypto infrastructure","Smart contracts","Payment rails"],"sameAs":["https://www.linkedin.com/in/prince-diop/","https://princediop.substack.com"]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="0506cabe-4b26-4149-81f0-17dea438c34c" data-domains="princediop.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -266,7 +267,7 @@ footer{border-top:1px solid var(--line)}
    <div>
     <p>The spark was seeing how differently the technology behind money works from Africa to Europe to the United States. In Dakar, almost everything ran on cash, because most people had no bank account. In Europe, sending money to the U.S. from a bank account meant heavy fees and poor exchange rates. In London and New York, a new wave of fintechs was already fixing the pipes.</p>
     <p style="margin-top:1em">That contrast is why I build financial infrastructure. Better rails don't just make markets faster; they decide who gets to take part.</p>
-    <a class="more" href="https://princediop.substack.com/p/the-pipes-are-being-replaced" target="_blank" rel="noopener">Read the full story on Substack</a>
+    <a class="more" data-umami-event="Substack: full story" href="https://princediop.substack.com/p/the-pipes-are-being-replaced" target="_blank" rel="noopener">Read the full story on Substack</a>
    </div>
   </div>
  </div>
@@ -300,8 +301,8 @@ footer{border-top:1px solid var(--line)}
   <div class="whead" style="margin-top:clamp(56px,9vw,140px)">
    <div><p class="label">Writing</p><h2 data-scramble>Notes on the new rails of finance</h2></div>
    <div class="links">
-    <a class="pill" href="https://princediop.substack.com" target="_blank" rel="noopener">All posts on Substack</a>
-    <a class="pill solid" href="https://princediop.substack.com/subscribe" target="_blank" rel="noopener">Subscribe</a>
+    <a class="pill" data-umami-event="Substack: all posts" href="https://princediop.substack.com" target="_blank" rel="noopener">All posts on Substack</a>
+    <a class="pill solid" data-umami-event="Substack: subscribe" href="https://princediop.substack.com/subscribe" target="_blank" rel="noopener">Subscribe</a>
    </div>
   </div>
   <div class="posts" id="posts"></div>
@@ -356,11 +357,11 @@ footer{border-top:1px solid var(--line)}
   <p class="label">Contact</p>
   <div class="hello" id="hello">
    <h2 id="hello-h" data-alt="Let's talk about the future of finance">Let's talk about how value moves</h2>
-   <a class="mail" href="mailto:prince@princediop.com">prince@princediop.com</a>
+   <a class="mail" data-umami-event="Email" href="mailto:prince@princediop.com">prince@princediop.com</a>
   </div>
   <div class="links">
    <button class="pill" id="copy" type="button">Copy email</button>
-   <a class="pill" href="https://www.linkedin.com/in/prince-diop/" id="li" target="_blank" rel="noopener">LinkedIn</a>
+   <a class="pill" data-umami-event="LinkedIn" href="https://www.linkedin.com/in/prince-diop/" id="li" target="_blank" rel="noopener">LinkedIn</a>
   </div>
   <div class="foot mono"><span>© <span id="yr"></span> Prince Diop</span><span class="made">Made with <span role="img" aria-label="love">❤️</span> in NYC</span><span></span></div>
  </div>
@@ -705,7 +706,7 @@ select('dakar', false);
  try { posts = JSON.parse($('post-data').textContent); } catch {}
  const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const day = d => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}); };
- $('posts').innerHTML = posts.map((x, i) => `<a class="post${i === 0 ? ' lead' : ''}" href="${esc(x.url)}" target="_blank" rel="noopener">
+ $('posts').innerHTML = posts.map((x, i) => `<a class="post${i === 0 ? ' lead' : ''}" data-umami-event="Substack: post" data-umami-event-title="${esc(x.title)}" href="${esc(x.url)}" target="_blank" rel="noopener">
   <time class="mono" datetime="${esc(x.date)}">${esc(day(x.date))}</time>
   <div><h3>${esc(x.title)}</h3>${x.subtitle ? `<p>${esc(x.subtitle)}</p>` : ''}${x.tags ? `<span class="tags">${x.tags.map(t => `<span>${esc(t)}</span>`).join('')}</span>` : ''}</div>
   <span class="go" aria-hidden="true">↗</span></a>`).join('');

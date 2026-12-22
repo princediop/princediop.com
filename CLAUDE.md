@@ -8,7 +8,7 @@ Prince's personal portfolio site. Read `README.md` first for how deploys and the
 - Never put a work email (`@kaiko.com`) in commits or the site. Commits use the personal GitHub no-reply address set in this repo's git config.
 
 ## Structure
-- `site/index.html` is the entire site: HTML, CSS and one script block, no dependencies except Google Fonts.
+- `site/index.html` is the entire site: HTML, CSS and one script block, no dependencies except Google Fonts and the Umami analytics tag. Give any new outbound link a `data-umami-event` name (see README, Analytics).
 - `scripts/sync_substack.py` rewrites only the `post-data` JSON block from the Substack RSS feed. Keep that block valid JSON, newest post first, dates `YYYY-MM-DD`.
 - `.github/workflows/deploy.yml` deploys `site/` to GitHub Pages on push to `main`, and weekly after the sync.
 

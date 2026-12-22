@@ -29,6 +29,12 @@ Where the content lives inside `site/index.html`:
 
 LinkedIn banners in the site's style live in [`assets/linkedin-banners/`](assets/linkedin-banners/), with download links. They are not part of the website.
 
+## Analytics
+
+Visits are counted by [Umami](https://cloud.umami.is) (no cookies). The tag is in the `<head>` of `site/index.html` and only counts visits on `princediop.com`, so previews don't affect the numbers.
+
+Link clicks are recorded as events, named by the `data-umami-event` attribute on each link: `Email`, `LinkedIn`, `Substack: full story`, `Substack: all posts`, `Substack: subscribe`, `Substack: post` (with the post title). To track a new link, add that attribute to it.
+
 ## Good to know
 
 - **Accounts:** this repo belongs to a personal GitHub account. On a machine that is also signed in to a work account, switch first with `gh auth switch`, and switch back after.
