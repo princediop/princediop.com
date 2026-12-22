@@ -283,6 +283,8 @@ for t,(b,c,tone) in TH.items():
         k=h*.66/690; st=h*.84
         OUTF[f'banners/2c-{t}-{z}']=svg(w,h,b,row(w,h,lambda x,i:S2(tone,x,h/2,k,-8 if i%2==0 else 8),st)+S2(c,w/2,h/2,k))
         OUTF[f'banners/4a-{t}-{z}']=svg(w,h,b,script(c,w,h,h*1.95,True))
+OUTF['logos/4a-white-on-black']=svg(1000,1000,K,script('#FFFFFF',1000,1000,860,False))
+for z,(w,h) in SZ.items(): OUTF[f'banners/4a-white-on-black-{z}']=svg(w,h,K,script('#FFFFFF',w,h,h*1.95,True))
 for nm,(b,main,tone) in {'5c-solid-purple':(LIL,lambda u,x,y:solid5(V5,u,x,y),'#BDA4FA'),'5c-multicolor-black':(K,lambda u,x,y:S5(MULTI,u,x,y,u/300),'#1D1530')}.items():
     OUTF[f'logos/{nm}']=svg(1000,1000,b,main(240,500,500))
     for z,(w,h) in SZ.items():
