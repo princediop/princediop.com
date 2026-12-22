@@ -1,6 +1,6 @@
 # Samba logo explorations
 
-Fifteen directions for Samba, a ticketing and events startup for Africa. These are options under review, not the final brand. They are not part of the website.
+Fifteen directions for Samba, a ticketing and events startup for Africa. The shortlisted marks and their banners are in [`selected/`](selected/); the rest are earlier options. They are not part of the website.
 
 ![Overview of all fifteen logos](overview.png)
 
