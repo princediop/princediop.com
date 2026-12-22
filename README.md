@@ -29,6 +29,8 @@ Where the content lives inside `site/index.html`:
 
 LinkedIn banners in the site's style live in [`assets/linkedin-banners/`](assets/linkedin-banners/), with download links. They are not part of the website.
 
+Samba logo explorations live in [`assets/samba-logos/`](assets/samba-logos/), also with download links.
+
 ## Analytics
 
 Visits are counted by [Umami](https://cloud.umami.is) (no cookies). The tag is in the `<head>` of `site/index.html` and only counts visits on `princediop.com`, so previews don't affect the numbers.
